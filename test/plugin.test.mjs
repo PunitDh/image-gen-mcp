@@ -61,12 +61,12 @@ await check("declares a bundle manifest version", async () => {
 	return "manifestVersion 1";
 });
 
-await check("the declared DSH range admits the 0.2 line", async () => {
+await check("the declared DSH range includes 0.3.0-rc.4", async () => {
 	const range = manifest.engines?.dsh;
 	assert.ok(range, "engines.dsh missing");
 	assert.match(
 		range,
-		/^>=0\.1\.5-rc\.1 <0\.2\.0-0 \|\| >=0\.2\.0-rc\.0 <0\.3\.0-0$/,
+		/^>=0\.1\.5-rc\.1 <0\.2\.0-0 \|\| >=0\.2\.0-rc\.0 <0\.3\.0-0 \|\| 0\.3\.0-rc\.4$/,
 		`unexpected range ${range}`,
 	);
 	assert.match(manifest.engines?.node ?? "", />=22/, "engines.node must require Node 22+");
